@@ -49,17 +49,6 @@ Jest unit tests:
 npm test
 ```
 
-Playwright end-to-end tests (verify the plugin works inside CODAP). Install browsers first:
-```
-npx playwright install
-```
-Then:
-```
-npm run test:playwright          # headless
-npm run test:playwright:open     # headed, interactive
-npx playwright show-report       # view last report
-```
-
 ## References
 
 - `uiNotificationMonitor` API docs: [codap/v3/docs/plugin-api/ui-notifications.md](https://github.com/concord-consortium/codap/blob/main/v3/docs/plugin-api/ui-notifications.md)

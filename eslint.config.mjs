@@ -13,7 +13,6 @@ import typescriptEslint, { configs as tsConfigs } from "typescript-eslint";
 import js from "@eslint/js";
 import comments from "@eslint-community/eslint-plugin-eslint-comments/configs";
 import { flatConfigs as importPluginConfig } from "eslint-plugin-import";
-import playwright from "eslint-plugin-playwright";
 
 // This helper `config()` function replaces the basic [] used by
 // eslint normally:
@@ -24,9 +23,7 @@ export default typescriptEslint.config(
     ignores: [
       "dist/",
       "node_modules/",
-      ".vscode/",
-      "playwright-report/",
-      "test-results/"
+      ".vscode/"
     ]
   },
   js.configs.recommended,
@@ -134,10 +131,10 @@ export default typescriptEslint.config(
   },
   // The projectService is required to use the @typescript-eslint/prefer-optional-chain rule
   // The projectService does not work well with files that aren't configured by a tsconfig.json
-  // file, so we only apply it to the files in src and playwright.
+  // file, so we only apply it to the files in src.
   {
-    name: "rules only for project and playwright typescript files",
-    files: ["src/**/*.ts", "src/**/*.tsx", "playwright/**/*.ts", "playwright/**/*.tsx"],
+    name: "rules only for project typescript files",
+    files: ["src/**/*.ts", "src/**/*.tsx"],
     languageOptions: {
       parserOptions: {
         projectService: true,
@@ -168,13 +165,6 @@ export default typescriptEslint.config(
       "@typescript-eslint/no-var-requires": "off",
       "jest/no-done-callback": "off"
     }
-  },
-  {
-    name: "rules specific to Playwright tests",
-    files: ["playwright/**"],
-    extends: [
-      playwright.configs["flat/recommended"]
-    ]
   },
   {
     name: "json files",
